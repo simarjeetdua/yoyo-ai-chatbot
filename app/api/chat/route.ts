@@ -6,6 +6,7 @@ import { createReactAgent } from "@langchain/langgraph/prebuilt";
 import { z } from "zod";
 import { tavily } from "@tavily/core";
 import { MAX_MEMORY_CHARS } from "@/lib/memory";
+import { checkRateLimit, getVisitor } from "@/lib/rateLimit";
 
 // ── Runtime config ─────────────────────────────────────────────────────────
 export const runtime = "nodejs";
@@ -137,6 +138,28 @@ type SSEEvent =
 // ── POST /api/chat ─────────────────────────────────────────────────────────
 export async function POST(req: NextRequest) {
   try {
+    const retryAfter = checkRateLimit(getVisitor(req.headers));
+
+    if (retryAfter > 0) {
+      const wait =
+        retryAfter < 120
+          ? `${retryAfter} seconds`
+          : `about ${Math.ceil(retryAfter / 60)} minutes`;
+
+      return new Response(
+        JSON.stringify({
+          error: `You're sending messages too quickly. Please try again in ${wait}.`,
+        }),
+        {
+          status: 429,
+          headers: {
+            "Content-Type": "application/json",
+            "Retry-After": String(retryAfter),
+          },
+        }
+      );
+    }
+
     const body = await req.json();
     const messages: ChatMessage[] = Array.isArray(body?.messages)
       ? body.messages.filter(isChatMessage)

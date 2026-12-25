@@ -124,6 +124,7 @@ export function ChatInterface() {
 
       let aiContent = "";
       let lastSavedAt = 0;
+      let failureNotice = "Sorry, something went wrong. Please try again.";
 
       /*
        * Show the assistant's reply in this conversation and save it.
@@ -185,8 +186,13 @@ export function ChatInterface() {
           try {
             const errorData = await response.json();
 
-            if (errorData?.message) {
-              errorMessage = errorData.message;
+            if (errorData?.error) {
+              errorMessage = errorData.error;
+
+              // Tell the user when they have hit the rate limit.
+              if (response.status === 429) {
+                failureNotice = errorData.error;
+              }
             }
           } catch {
             // Response was not JSON.
@@ -363,7 +369,7 @@ export function ChatInterface() {
 
         updateReply({
           role: "assistant",
-          content: "Sorry, something went wrong. Please try again.",
+          content: failureNotice,
           isError: true,
         });
       } finally {

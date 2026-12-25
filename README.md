@@ -17,6 +17,7 @@ A ChatGPT-style AI assistant built with **Next.js 14**, **Mistral AI**, **LangCh
 - **Search Indicator** — Live "Searching the web…" badge when Tavily fires
 - **Markdown + Code** — Syntax-highlighted code blocks, tables, lists, links
 - **New Conversation** — Start fresh at any time without losing previous chats
+- **Rate Limiting** — 10 messages per minute and 200 per day for each visitor
 - **Responsive** — Works on desktop and mobile
 - **Vercel Ready** — Zero-config deployment
 
@@ -125,8 +126,10 @@ yoyo-ai-chatbot/
 ├── lib/
 │   ├── conversations.ts      ← Save, load and delete chats
 │   ├── memory.ts             ← Picks relevant excerpts from past chats
+│   ├── rateLimit.ts          ← Per-visitor request limits
 │   └── types.ts              ← Shared TypeScript types
 ├── .env.example
+├── LICENSE
 ├── vercel.json
 └── package.json
 ```
@@ -151,7 +154,7 @@ yoyo-ai-chatbot/
 - **How excerpts are chosen** — Past exchanges are ranked by the keywords they share with the new message, then by recency. See `lib/memory.ts` to change the limits.
 - **Forgetting** — Deleting a chat removes it from storage and from the assistant's memory.
 
-> **Before deploying publicly:** `/api/chat` has no authentication or rate limiting, so anyone with the URL can use your API quota.
+> **Before deploying publicly:** `/api/chat` has no login, so anyone with the URL can use your API quota up to the rate limit. The limits (in `lib/rateLimit.ts`) are counted in memory by each server instance, so on serverless hosts such as Vercel they are approximate. Set a spending cap with your API providers, and use a shared store such as Redis if you need exact limits.
 
 ---
 
@@ -168,4 +171,4 @@ npm run lint     # ESLint
 
 ## License
 
-MIT
+[MIT](LICENSE)
