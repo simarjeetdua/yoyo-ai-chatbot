@@ -2,6 +2,8 @@
 
 A ChatGPT-style AI assistant built with **Next.js 14**, **Mistral AI**, **LangChain**, and **Tavily** web search. Features real-time streaming, saved conversations, memory across chats, and automatic web search tool-calling.
 
+**[Live demo → yoyo-ai-chatbot.vercel.app](https://yoyo-ai-chatbot.vercel.app)**
+
 ![Stack](https://img.shields.io/badge/Next.js-14-black?logo=next.js) ![Mistral](https://img.shields.io/badge/Mistral_AI-mistral--small--latest-orange) ![LangChain](https://img.shields.io/badge/LangChain-Agent-green) ![Tavily](https://img.shields.io/badge/Tavily-Web_Search-blue) ![Vercel](https://img.shields.io/badge/Vercel-Ready-black?logo=vercel)
 
 ---
