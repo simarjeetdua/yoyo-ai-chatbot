@@ -63,7 +63,7 @@ export function MessageList({
           </div>
 
           <h1 className="text-3xl font-bold text-zinc-100 mb-2">
-            Hi, I&apos;m Devis
+            Hi, I&apos;m Yoyo
           </h1>
           <p className="text-zinc-400 text-base mb-8 leading-relaxed">
             Your Agentic AI Assistant — powered by{" "}

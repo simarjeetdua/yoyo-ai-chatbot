@@ -8,7 +8,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Devis AI",
+  title: "Yoyo AI",
   description: "Agentic AI Assistant",
 };
 

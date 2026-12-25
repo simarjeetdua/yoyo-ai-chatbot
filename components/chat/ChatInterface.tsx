@@ -359,7 +359,7 @@ export function ChatInterface() {
         /*
          * Actual API/network error.
          */
-        console.error("Devis AI error:", error);
+        console.error("Yoyo AI error:", error);
 
         updateReply({
           role: "assistant",

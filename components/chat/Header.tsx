@@ -21,7 +21,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
         <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-md">
           <Bot className="w-4 h-4 text-white" />
         </div>
-        <span className="text-sm font-bold text-zinc-100">Devis AI</span>
+        <span className="text-sm font-bold text-zinc-100">Yoyo AI</span>
       </div>
 
       {/* Spacer for desktop — sidebar already shows branding */}

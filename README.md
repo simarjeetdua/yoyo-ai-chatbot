@@ -1,4 +1,4 @@
-# Devis AI — Agentic AI Assistant
+# Yoyo AI — Agentic AI Assistant
 
 A ChatGPT-style AI assistant built with **Next.js 14**, **Mistral AI**, **LangChain**, and **Tavily** web search. Features real-time streaming, saved conversations, memory across chats, and automatic web search tool-calling.
 

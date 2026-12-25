@@ -5,6 +5,9 @@ import type { Conversation, Message } from "./types";
  *
  * Each conversation has its own key, so two open tabs never overwrite
  * each other's chats.
+ *
+ * The "devis" prefix is the app's former name. It is kept so that chats saved
+ * before the rename still load.
  */
 const CONVERSATION_PREFIX = "devis:conversation:";
 const ACTIVE_KEY = "devis:active-conversation";

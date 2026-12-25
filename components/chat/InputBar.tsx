@@ -63,7 +63,7 @@ export function InputBar({ onSend, onStop, isStreaming }: InputBarProps) {
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={isStreaming}
-            placeholder="Ask Devis anything… (Enter to send, Shift+Enter for newline)"
+            placeholder="Ask Yoyo anything… (Enter to send, Shift+Enter for newline)"
             rows={1}
             className={clsx(
               "flex-1 bg-transparent text-zinc-100 placeholder:text-zinc-600",
@@ -101,7 +101,7 @@ export function InputBar({ onSend, onStop, isStreaming }: InputBarProps) {
 
         {/* Disclaimer */}
         <p className="text-center text-[11px] text-zinc-700 mt-2">
-          Devis may make mistakes. Verify important information independently.
+          Yoyo may make mistakes. Verify important information independently.
         </p>
       </div>
     </div>

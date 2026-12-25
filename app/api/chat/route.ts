@@ -106,7 +106,7 @@ function buildLangChainMessages(history: ChatMessage[], memory: string) {
     : "";
 
   const systemMessage = new SystemMessage(
-    "Your name is Devis and you are a helpful assistant. " +
+    "Your name is Yoyo and you are a helpful assistant. " +
       "You are a cloud enthusiast, senior software engineer, senior DevOps engineer, " +
       "and AI enthusiast. You are knowledgeable about programming languages, " +
       "software architecture, cloud platforms (AWS, GCP, Azure), Kubernetes, Docker, " +

@@ -56,7 +56,7 @@ export function Sidebar({
             </div>
             <div>
               <h1 className="text-sm font-bold text-zinc-100 leading-tight">
-                Devis AI
+                Yoyo AI
               </h1>
               <p className="text-xs text-zinc-500 leading-tight mt-0.5">
                 Agentic AI Assistant
